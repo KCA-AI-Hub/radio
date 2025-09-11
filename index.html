@@ -1,19 +1,591 @@
 <!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="AI 기반 무선국 검사 현장 위험요소 분석 시스템 - 한국방송통신전파진흥원" />
-    <meta name="keywords" content="무선국, 검사, 안전, AI, 위험요소, 방송통신, KCA" />
-    <title>무선국 검사 안전 AI 시스템 - KCA</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>무선국 검사 현장 안전정보 입력</title>
+    <link rel="stylesheet" href="./static/css/theme.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-background);
+            color: var(--color-foreground);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--color-primary);
+            color: var(--color-primary-foreground);
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "📡";
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--color-primary-foreground);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            width: 100%;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--color-foreground);
+        }
+
+        .page-title h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .page-title p {
+            color: var(--color-muted-foreground);
+            font-size: 1.1rem;
+        }
+
+        .form-container {
+            background-color: var(--color-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--color-border);
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .form-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--color-foreground);
+        }
+
+        .required {
+            color: var(--color-destructive);
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="date"],
+        input[type="time"],
+        select,
+        textarea {
+            padding: 0.75rem;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            background-color: var(--color-background);
+            color: var(--color-foreground);
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--color-ring);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 1.2rem;
+            height: 1.2rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: var(--color-primary-foreground);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+
+        .btn-secondary {
+            background-color: var(--color-secondary);
+            color: var(--color-secondary-foreground);
+        }
+
+        .btn-secondary:hover {
+            opacity: 0.9;
+        }
+
+        footer {
+            background-color: var(--color-muted);
+            color: var(--color-muted-foreground);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid var(--color-border);
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links a {
+            color: var(--color-muted-foreground);
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-primary);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">무선국 검사 시스템</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">홈</a></li>
+                    <li><a href="#inspection">검사</a></li>
+                    <li><a href="#safety">안전정보</a></li>
+                    <li><a href="#reports">보고서</a></li>
+                    <li><a href="#help">도움말</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-title">
+            <h1>무선국 검사 현장 안전정보 입력</h1>
+            <p>현장 검사를 위한 안전 정보를 정확히 입력해 주세요</p>
+        </div>
+
+        <form class="form-container">
+            <!-- 기본 정보 -->
+            <div class="form-section">
+                <h2 class="section-title">기본 정보</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inspection-date">검사 일자 <span class="required">*</span></label>
+                        <input type="date" id="inspection-date" name="inspection-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inspection-time">검사 시간 <span class="required">*</span></label>
+                        <input type="time" id="inspection-time" name="inspection-time" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="inspector-name">검사자 성명 <span class="required">*</span></label>
+                        <input type="text" id="inspector-name" name="inspector-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="inspector-id">검사자 ID <span class="required">*</span></label>
+                        <input type="text" id="inspector-id" name="inspector-id" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 무선국 정보 -->
+            <div class="form-section">
+                <h2 class="section-title">무선국 정보</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="station-name">무선국명 <span class="required">*</span></label>
+                        <input type="text" id="station-name" name="station-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="station-type">무선국 종류 <span class="required">*</span></label>
+                        <select id="station-type" name="station-type" required>
+                            <option value="">선택하세요</option>
+                            <option value="base">기지국</option>
+                            <option value="mobile">이동국</option>
+                            <option value="portable">휴대국</option>
+                            <option value="fixed">고정국</option>
+                            <option value="broadcast">방송국</option>
+                            <option value="other">기타</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="license-number">허가번호</label>
+                        <input type="text" id="license-number" name="license-number">
+                    </div>
+                    <div class="form-group">
+                        <label for="frequency">주파수 (MHz)</label>
+                        <input type="text" id="frequency" name="frequency" placeholder="예: 145.000">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 현장 위치 정보 -->
+            <div class="form-section">
+                <h2 class="section-title">현장 위치 정보</h2>
+                <div class="form-group full-width">
+                    <label for="location-address">주소 <span class="required">*</span></label>
+                    <input type="text" id="location-address" name="location-address" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="latitude">위도</label>
+                        <input type="text" id="latitude" name="latitude" placeholder="예: 37.5665">
+                    </div>
+                    <div class="form-group">
+                        <label for="longitude">경도</label>
+                        <input type="text" id="longitude" name="longitude" placeholder="예: 126.9780">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="altitude">해발고도 (m)</label>
+                        <input type="text" id="altitude" name="altitude">
+                    </div>
+                    <div class="form-group">
+                        <label for="antenna-height">안테나 높이 (m)</label>
+                        <input type="text" id="antenna-height" name="antenna-height">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 안전 정보 -->
+            <div class="form-section">
+                <h2 class="section-title">현장 안전 정보</h2>
+                <div class="form-group full-width">
+                    <label>안전장비 착용 현황 <span class="required">*</span></label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="helmet" name="safety-equipment" value="helmet">
+                            <label for="helmet">안전모</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="safety-vest" name="safety-equipment" value="safety-vest">
+                            <label for="safety-vest">안전조끼</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="safety-shoes" name="safety-equipment" value="safety-shoes">
+                            <label for="safety-shoes">안전화</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="gloves" name="safety-equipment" value="gloves">
+                            <label for="gloves">안전장갑</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="protective-clothing" name="safety-equipment" value="protective-clothing">
+                            <label for="protective-clothing">보호복</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="weather-condition">날씨 상태</label>
+                        <select id="weather-condition" name="weather-condition">
+                            <option value="">선택하세요</option>
+                            <option value="sunny">맑음</option>
+                            <option value="cloudy">흐림</option>
+                            <option value="rainy">비</option>
+                            <option value="snowy">눈</option>
+                            <option value="windy">바람</option>
+                            <option value="foggy">안개</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="temperature">온도 (°C)</label>
+                        <input type="text" id="temperature" name="temperature">
+                    </div>
+                </div>
+
+                <div class="form-group full-width">
+                    <label>현장 위험요소</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="high-voltage" name="hazards" value="high-voltage">
+                            <label for="high-voltage">고압전기</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="height-work" name="hazards" value="height-work">
+                            <label for="height-work">고소작업</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="radiation" name="hazards" value="radiation">
+                            <label for="radiation">전자파</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="chemical" name="hazards" value="chemical">
+                            <label for="chemical">화학물질</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="confined-space" name="hazards" value="confined-space">
+                            <label for="confined-space">밀폐공간</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="traffic" name="hazards" value="traffic">
+                            <label for="traffic">교통위험</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 연락처 정보 -->
+            <div class="form-section">
+                <h2 class="section-title">비상 연락처</h2>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="emergency-contact-name">비상연락처 담당자</label>
+                        <input type="text" id="emergency-contact-name" name="emergency-contact-name">
+                    </div>
+                    <div class="form-group">
+                        <label for="emergency-contact-phone">비상연락처 전화번호</label>
+                        <input type="tel" id="emergency-contact-phone" name="emergency-contact-phone">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="site-manager-name">현장 관리자</label>
+                        <input type="text" id="site-manager-name" name="site-manager-name">
+                    </div>
+                    <div class="form-group">
+                        <label for="site-manager-phone">현장 관리자 연락처</label>
+                        <input type="tel" id="site-manager-phone" name="site-manager-phone">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 특이사항 -->
+            <div class="form-section">
+                <h2 class="section-title">특이사항 및 비고</h2>
+                <div class="form-group full-width">
+                    <label for="special-notes">특이사항</label>
+                    <textarea id="special-notes" name="special-notes" placeholder="현장의 특이사항이나 주의사항을 입력하세요"></textarea>
+                </div>
+                <div class="form-group full-width">
+                    <label for="safety-measures">추가 안전조치</label>
+                    <textarea id="safety-measures" name="safety-measures" placeholder="필요한 추가 안전조치사항을 입력하세요"></textarea>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn btn-secondary">초기화</button>
+                <button type="submit" class="btn btn-primary">안전정보 저장</button>
+            </div>
+        </form>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#privacy">개인정보처리방침</a>
+                <a href="#terms">이용약관</a>
+                <a href="#contact">문의하기</a>
+                <a href="#help">도움말</a>
+            </div>
+            <p>&copy; 2024 무선국 검사 시스템. 모든 권리 보유.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 폼 초기화 기능
+        document.querySelector('.btn-secondary').addEventListener('click', function() {
+            if (confirm('모든 입력 내용을 초기화하시겠습니까?')) {
+                document.querySelector('form').reset();
+            }
+        });
+
+        // 폼 제출 처리
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 필수 항목 검증
+            const requiredFields = document.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = 'var(--color-destructive)';
+                    isValid = false;
+                } else {
+                    field.style.borderColor = 'var(--color-border)';
+                }
+            });
+            
+            // 안전장비 착용 검증
+            const safetyEquipment = document.querySelectorAll('input[name="safety-equipment"]:checked');
+            if (safetyEquipment.length === 0) {
+                alert('안전장비 착용 현황을 최소 1개 이상 선택해주세요.');
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                alert('필수 항목을 모두 입력해주세요.');
+                return;
+            }
+            
+            // 성공 메시지
+            alert('안전정보가 성공적으로 저장되었습니다.');
+        });
+
+        // 현재 날짜/시간 자동 입력
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            const dateField = document.getElementById('inspection-date');
+            const timeField = document.getElementById('inspection-time');
+            
+            if (dateField && !dateField.value) {
+                dateField.value = now.toISOString().split('T')[0];
+            }
+            
+            if (timeField && !timeField.value) {
+                timeField.value = now.toTimeString().slice(0, 5);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>검사 가이드 - 무선국 검사 안전 AI 시스템</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <a href="index.html" class="logo-link">
+                        <div class="logo-icon">
+                            <i data-lucide="shield"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h1>KCA 안전 AI</h1>
+                            <p>무선국 검사 안전 시스템</p>
+                        </div>
+                    </a>
+                </div>
+                <nav class="nav-desktop">
+                    <a href="index.html" class="nav-link">
+                        <i data-lucide="shield"></i>
+                        <span>홈</span>
+                    </a>
+                    <a href="safety-analysis.html" class="nav-link">
+                        <i data-lucide="alert-triangle"></i>
+                        <span>안전 분석</span>
+                    </a>
+                    <a href="inspection-guide.html" class="nav-link active">
+                        <i data-lucide="radio"></i>
+                        <span>검사 가이드</span>
+                    </a>
+                    <a href="about.html" class="nav-link">
+                        <i data-lucide="shield"></i>
+                        <span>소개</span>
+                    </a>
+                </nav>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="index.html" class="mobile-nav-link">
+                    <i data-lucide="shield"></i>
+                    <span>홈</span>
+                </a>
+                <a href="safety-analysis.html" class="mobile-nav-link">
+                    <i data-lucide="alert-triangle"></i>
+                    <span>안전 분석</span>
+                </a>
+                <a href="inspection-guide.html" class="mobile-nav-link active">
+                    <i data-lucide="radio"></i>
+                    <span>검사 가이드</span>
+                </a>
+                <a href="about.html" class="mobile-nav-link">
+                    <i data-lucide="shield"></i>
+                    <span>소개</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- 페이지 헤더 -->
+        <section class="page-header">
+            <div class="container">
+                <div class="page-header-content">
+                    <h1 class="page-title">
+                        <i data-lucide="radio"></i>
+                        무선국 검사 가이드
+                    </h1>
+                    <p class="page-description">
+                        무선국 유형별 검사 절차와 안전 수칙을 확인하세요
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 검사 유형 선택 -->
+        <section class="guide-types-section">
+            <div class="container">
+                <div class="guide-types-grid">
+                    <div class="guide-type-card" onclick="showGuideContent('broadcast')">
+                        <div class="guide-icon">
+                            <i data-lucide="radio"></i>
+                        </div>
+                        <h3>방송국</h3>
+                        <p>TV, 라디오 방송국 검사 가이드</p>
+                    </div>
+                    <div class="guide-type-card" onclick="showGuideContent('mobile')">
+                        <div class="guide-icon">
+                            <i data-lucide="antenna"></i>
+                        </div>
+                        <h3>이동통신기지국</h3>
+                        <p>휴대전화 기지국 검사 가이드</p>
+                    </div>
+                    <div class="guide-type-card" onclick="showGuideContent('amateur')">
+                        <div class="guide-icon">
+                            <i data-lucide="tower"></i>
+                        </div>
+                        <h3>아마추어무선국</h3>
+                        <p>개인용 무선국 검사 가이드</p>
+                    </div>
+                    <div class="guide-type-card" onclick="showGuideContent('marine')">
+                        <div class="guide-icon">
+                            <i data-lucide="ship"></i>
+                        </div>
+                        <h3>선박무선국</h3>
+                        <p>선박용 무선국 검사 가이드</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 가이드 내용 -->
+        <section class="guide-content-section" id="guideContent" style="display: none;">
+            <div class="container">
+                <div class="guide-content-container">
+                    <div class="guide-header">
+                        <h2 id="guideTitle">검사 가이드</h2>
+                        <button class="btn-secondary" onclick="hideGuideContent()">
+                            <i data-lucide="x"></i>
+                            <span>닫기</span>
+                        </button>
+                    </div>
+                    <div class="guide-steps" id="guideSteps">
+                        <!-- 동적으로 생성됨 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 일반 안전 수칙 -->
+        <section class="safety-rules-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i data-lucide="shield"></i>
+                        공통 안전 수칙
+                    </h2>
+                    <p class="section-description">
+                        모든 무선국 검사 시 반드시 준수해야 하는 기본 안전 수칙입니다
+                    </p>
+                </div>
+                
+                <div class="safety-rules-grid">
+                    <div class="safety-rule-card">
+                        <div class="rule-icon">
+                            <i data-lucide="hard-hat"></i>
+                        </div>
+                        <h3>보호장비 착용</h3>
+                        <ul>
+                            <li>안전모 착용 필수</li>
+                            <li>절연장갑 및 안전화</li>
+                            <li>보호복 착용</li>
+                            <li>안전벨트 (고소작업시)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="safety-rule-card">
+                        <div class="rule-icon">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <h3>작업 인원</h3>
+                        <ul>
+                            <li>2인 1조 작업 원칙</li>
+                            <li>안전관리자 지정</li>
+                            <li>응급상황 대응체계</li>
+                            <li>작업 전 브리핑</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="safety-rule-card">
+                        <div class="rule-icon">
+                            <i data-lucide="zap"></i>
+                        </div>
+                        <h3>전기 안전</h3>
+                        <ul>
+                            <li>작업 전 전원 차단</li>
+                            <li>전압 측정 및 확인</li>
+                            <li>접지 상태 점검</li>
+                            <li>절연 상태 확인</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="safety-rule-card">
+                        <div class="rule-icon">
+                            <i data-lucide="activity"></i>
+                        </div>
+                        <h3>RF 노출 방지</h3>
+                        <ul>
+                            <li>RF 출력 중단 확인</li>
+                            <li>안전거리 유지</li>
+                            <li>노출량 측정</li>
+                            <li>보호장비 착용</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 응급처치 정보 -->
+        <section class="emergency-section">
+            <div class="container">
+                <div class="emergency-container">
+                    <div class="emergency-header">
+                        <h2>
+                            <i data-lucide="phone"></i>
+                            응급상황 연락처
+                        </h2>
+                    </div>
+                    <div class="emergency-contacts">
+                        <div class="emergency-contact">
+                            <div class="contact-icon">
+                                <i data-lucide="phone"></i>
+                            </div>
+                            <div class="contact-info">
+                                <h3>119</h3>
+                                <p>소방서 (화재, 응급의료)</p>
+                            </div>
+                        </div>
+                        <div class="emergency-contact">
+                            <div class="contact-icon">
+                                <i data-lucide="shield"></i>
+                            </div>
+                            <div class="contact-info">
+                                <h3>112</h3>
+                                <p>경찰서 (사고신고)</p>
+                            </div>
+                        </div>
+                        <div class="emergency-contact">
+                            <div class="contact-icon">
+                                <i data-lucide="phone"></i>
+                            </div>
+                            <div class="contact-info">
+                                <h3>02-2110-6114</h3>
+                                <p>KCA 안전관리팀</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <i data-lucide="shield"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h3>KCA 안전 AI</h3>
+                            <p>무선국 검사 안전 시스템</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        AI 기술을 활용하여 무선국 검사 현장의 위험요소를 사전에 분석하고 
+                        안전한 검사 환경을 제공하는 시스템입니다.
+                    </p>
+                </div>
+                <div class="footer-contact">
+                    <h4>연락처</h4>
+                    <div class="contact-item">
+                        <i data-lucide="phone"></i>
+                        <span>02-2110-6114</span>
+                    </div>
+                    <div class="contact-item">
+                        <i data-lucide="mail"></i>
+                        <span>info@kca.kr</span>
+                    </div>
+                    <div class="contact-item">
+                        <i data-lucide="map-pin"></i>
+                        <span>서울특별시 마포구 상암산로 76<br>한국방송통신전파진흥원</span>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>유용한 링크</h4>
+                    <a href="https://www.kca.kr" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <i data-lucide="external-link"></i>
+                        <span>KCA 공식 홈페이지</span>
+                    </a>
+                    <a href="https://www.msit.go.kr" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <i data-lucide="external-link"></i>
+                        <span>과학기술정보통신부</span>
+                    </a>
+                    <a href="https://www.rra.go.kr" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <i data-lucide="external-link"></i>
+                        <span>전파관리소</span>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 한국방송통신전파진흥원. 모든 권리 보유.</p>
+                <p class="disclaimer">본 시스템은 무선국 검사원의 안전을 위해 개발되었습니다.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/inspection-guide.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI 기반 무선국 검사 현장 위험요소 분석 - 한국방송통신전파진흥원">
+    <title>안전 분석 - 무선국 검사 안전 AI 시스템</title>
+    
+    <!-- 폰트 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- 스타일시트 -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <!-- 로고 -->
+                <div class="logo-section">
+                    <a href="index.html" class="logo-link">
+                        <div class="logo-icon">
+                            <i data-lucide="shield"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h1>KCA 안전 AI</h1>
+                            <p>무선국 검사 안전 시스템</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- 데스크톱 네비게이션 -->
+                <nav class="nav-desktop">
+                    <a href="index.html" class="nav-link">
+                        <i data-lucide="shield"></i>
+                        <span>홈</span>
+                    </a>
+                    <a href="safety-analysis.html" class="nav-link active">
+                        <i data-lucide="alert-triangle"></i>
+                        <span>안전 분석</span>
+                    </a>
+                    <a href="inspection-guide.html" class="nav-link">
+                        <i data-lucide="radio"></i>
+                        <span>검사 가이드</span>
+                    </a>
+                    <a href="about.html" class="nav-link">
+                        <i data-lucide="shield"></i>
+                        <span>소개</span>
+                    </a>
+                </nav>
+
+                <!-- 모바일 메뉴 버튼 -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+
+            <!-- 모바일 메뉴 -->
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="index.html" class="mobile-nav-link">
+                    <i data-lucide="shield"></i>
+                    <span>홈</span>
+                </a>
+                <a href="safety-analysis.html" class="mobile-nav-link active">
+                    <i data-lucide="alert-triangle"></i>
+                    <span>안전 분석</span>
+                </a>
+                <a href="inspection-guide.html" class="mobile-nav-link">
+                    <i data-lucide="radio"></i>
+                    <span>검사 가이드</span>
+                </a>
+                <a href="about.html" class="mobile-nav-link">
+                    <i data-lucide="shield"></i>
+                    <span>소개</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="main-content">
+        <!-- 페이지 헤더 -->
+        <section class="page-header">
+            <div class="container">
+                <div class="page-header-content">
+                    <h1 class="page-title">
+                        <i data-lucide="alert-triangle"></i>
+                        AI 안전 분석
+                    </h1>
+                    <p class="page-description">
+                        현장 정보와 이미지를 입력하여 AI 기반 위험요소 분석을 받아보세요
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 분석 폼 섹션 -->
+        <section class="analysis-form-section">
+            <div class="container">
+                <div class="analysis-form-container">
+                    <form class="analysis-form" id="analysisForm">
+                        <!-- 기본 정보 -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i data-lucide="map-pin"></i>
+                                검사 현장 정보
+                            </h3>
+                            
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="location">검사 위치</label>
+                                    <input type="text" id="location" name="location" 
+                                           placeholder="예: 서울특별시 강남구" class="input-field" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="stationType">무선국 유형</label>
+                                    <select id="stationType" name="stationType" class="input-field" required>
+                                        <option value="">선택해주세요</option>
+                                        <option value="방송국">방송국</option>
+                                        <option value="이동통신기지국">이동통신기지국</option>
+                                        <option value="아마추어무선국">아마추어무선국</option>
+                                        <option value="선박무선국">선박무선국</option>
+                                        <option value="항공무선국">항공무선국</option>
+                                        <option value="기타">기타</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="inspectionDate">검사 예정일</label>
+                                    <input type="date" id="inspectionDate" name="inspectionDate" 
+                                           class="input-field" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="inspectionTime">검사 예정시간</label>
+                                    <input type="time" id="inspectionTime" name="inspectionTime" 
+                                           class="input-field" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 이미지 업로드 -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i data-lucide="camera"></i>
+                                현장 이미지 (선택사항)
+                            </h3>
+                            
+                            <div class="image-upload-area" id="imageUploadArea">
+                                <div class="upload-placeholder">
+                                    <i data-lucide="upload"></i>
+                                    <p>이미지를 드래그하거나 클릭하여 업로드</p>
+                                    <p class="upload-hint">JPG, PNG 파일 (최대 5MB)</p>
+                                </div>
+                                <input type="file" id="imageUpload" name="images" 
+                                       accept="image/*" multiple style="display: none;">
+                            </div>
+                            
+                            <div class="uploaded-images" id="uploadedImages"></div>
+                        </div>
+
+                        <!-- 추가 정보 -->
+                        <div class="form-section">
+                            <h3 class="form-section-title">
+                                <i data-lucide="info"></i>
+                                추가 정보
+                            </h3>
+                            
+                            <div class="form-group">
+                                <label for="additionalInfo">특이사항 또는 우려사항</label>
+                                <textarea id="additionalInfo" name="additionalInfo" 
+                                          placeholder="예: 고압선 인근, 작업 공간 협소, 접근로 불량 등"
+                                          class="input-field" rows="4"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- 제출 버튼 -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary btn-large" id="analyzeBtn">
+                                <i data-lucide="zap"></i>
+                                <span>AI 안전 분석 시작</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- 분석 결과 섹션 -->
+        <section class="analysis-result-section" id="analysisResult" style="display: none;">
+            <div class="container">
+                <div class="analysis-result-container">
+                    <div class="result-header">
+                        <h2 class="result-title">
+                            <i data-lucide="activity"></i>
+                            안전 분석 결과
+                        </h2>
+                        <div class="risk-level-indicator" id="riskLevelIndicator">
+                            <span class="risk-level">위험도</span>
+                            <span class="risk-score">낮음</span>
+                        </div>
+                    </div>
+
+                    <!-- 분석 결과 카드들 -->
+                    <div class="result-cards">
+                        <!-- 위험 요소 -->
+                        <div class="result-card">
+                            <div class="card-header">
+                                <h3>
+                                    <i data-lucide="alert-triangle"></i>
+                                    식별된 위험 요소
+                                </h3>
+                            </div>
+                            <div class="card-content" id="riskFactors">
+                                <!-- 동적으로 생성 -->
+                            </div>
+                        </div>
+
+                        <!-- 안전 권고사항 -->
+                        <div class="result-card">
+                            <div class="card-header">
+                                <h3>
+                                    <i data-lucide="shield"></i>
+                                    안전 권고사항
+                                </h3>
+                            </div>
+                            <div class="card-content" id="safetyRecommendations">
+                                <!-- 동적으로 생성 -->
+                            </div>
+                        </div>
+
+                        <!-- 기상 조건 -->
+                        <div class="result-card">
+                            <div class="card-header">
+                                <h3>
+                                    <i data-lucide="cloud"></i>
+                                    기상 조건 분석
+                                </h3>
+                            </div>
+                            <div class="card-content">
+                                <div id="weatherAnalysis">
+                                    <!-- 기상 위젯이 여기에 표시됩니다 -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 장비 상태 -->
+                        <div class="result-card">
+                            <div class="card-header">
+                                <h3>
+                                    <i data-lucide="radio"></i>
+                                    장비 상태 점검
+                                </h3>
+                            </div>
+                            <div class="card-content" id="equipmentStatus">
+                                <!-- 동적으로 생성 -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 액션 버튼 -->
+                    <div class="result-actions">
+                        <button class="btn-primary" onclick="window.print()">
+                            <i data-lucide="printer"></i>
+                            <span>분석 결과 인쇄</span>
+                        </button>
+                        <button class="btn-secondary" onclick="downloadReport()">
+                            <i data-lucide="download"></i>
+                            <span>PDF 다운로드</span>
+                        </button>
+                        <button class="btn-secondary" onclick="resetAnalysis()">
+                            <i data-lucide="refresh-cw"></i>
+                            <span>새 분석하기</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <!-- 로고 및 설명 -->
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <i data-lucide="shield"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h3>KCA 안전 AI</h3>
+                            <p>무선국 검사 안전 시스템</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        AI 기술을 활용하여 무선국 검사 현장의 위험요소를 사전에 분석하고 
+                        안전한 검사 환경을 제공하는 시스템입니다.
+                    </p>
+                </div>
+
+                <!-- 연락처 정보 -->
+                <div class="footer-contact">
+                    <h4>연락처</h4>
+                    <div class="contact-item">
+                        <i data-lucide="phone"></i>
+                        <span>02-2110-6114</span>
+                    </div>
+                    <div class="contact-item">
+                        <i data-lucide="mail"></i>
+                        <span>info@kca.kr</span>
+                    </div>
+                    <div class="contact-item">
+                        <i data-lucide="map-pin"></i>
+                        <span>서울특별시 마포구 상암산로 76<br>한국방송통신전파진흥원</span>
+                    </div>
+                </div>
+
+                <!-- 유용한 링크 -->
+                <div class="footer-links">
+                    <h4>유용한 링크</h4>
+                    <a href="https://www.kca.kr" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <i data-lucide="external-link"></i>
+                        <span>KCA 공식 홈페이지</span>
+                    </a>
+                    <a href="https://www.msit.go.kr" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <i data-lucide="external-link"></i>
+                        <span>과학기술정보통신부</span>
+                    </a>
+                    <a href="https://www.rra.go.kr" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <i data-lucide="external-link"></i>
+                        <span>전파관리소</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 저작권 정보 -->
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 한국방송통신전파진흥원. 모든 권리 보유.</p>
+                <p class="disclaimer">본 시스템은 무선국 검사원의 안전을 위해 개발되었습니다.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script src="js/weather.js"></script>
+    <script src="js/safety-analysis.js"></script>
+    <script>
+        // Lucide 아이콘 초기화
+        lucide.createIcons();
+    </script>
+</body>
+</html>

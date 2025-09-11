@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소개 - 무선국 검사 안전 AI 시스템</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- 헤더 -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <a href="index.html" class="logo-link">
+                        <div class="logo-icon">
+                            <i data-lucide="shield"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h1>KCA 안전 AI</h1>
+                            <p>무선국 검사 안전 시스템</p>
+                        </div>
+                    </a>
+                </div>
+                <nav class="nav-desktop">
+                    <a href="index.html" class="nav-link">
+                        <i data-lucide="shield"></i>
+                        <span>홈</span>
+                    </a>
+                    <a href="safety-analysis.html" class="nav-link">
+                        <i data-lucide="alert-triangle"></i>
+                        <span>안전 분석</span>
+                    </a>
+                    <a href="inspection-guide.html" class="nav-link">
+                        <i data-lucide="radio"></i>
+                        <span>검사 가이드</span>
+                    </a>
+                    <a href="about.html" class="nav-link active">
+                        <i data-lucide="shield"></i>
+                        <span>소개</span>
+                    </a>
+                </nav>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="index.html" class="mobile-nav-link">
+                    <i data-lucide="shield"></i>
+                    <span>홈</span>
+                </a>
+                <a href="safety-analysis.html" class="mobile-nav-link">
+                    <i data-lucide="alert-triangle"></i>
+                    <span>안전 분석</span>
+                </a>
+                <a href="inspection-guide.html" class="mobile-nav-link">
+                    <i data-lucide="radio"></i>
+                    <span>검사 가이드</span>
+                </a>
+                <a href="about.html" class="mobile-nav-link active">
+                    <i data-lucide="shield"></i>
+                    <span>소개</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- 페이지 헤더 -->
+        <section class="page-header">
+            <div class="container">
+                <div class="page-header-content">
+                    <h1 class="page-title">
+                        <i data-lucide="info"></i>
+                        시스템 소개
+                    </h1>
+                    <p class="page-description">
+                        AI 기반 무선국 검사 안전 시스템에 대해 자세히 알아보세요
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 시스템 개요 -->
+        <section class="system-overview-section">
+            <div class="container">
+                <div class="overview-content">
+                    <div class="overview-text">
+                        <h2>AI 기반 무선국 검사 안전 시스템</h2>
+                        <p class="lead-text">
+                            한국방송통신전파진흥원(KCA)에서 개발한 최첨단 AI 기술을 활용한 
+                            무선국 검사 현장의 안전 관리 시스템입니다.
+                        </p>
+                        <p>
+                            본 시스템은 머신러닝과 딥러닝 기술을 통해 검사 현장의 잠재적 위험요소를 
+                            사전에 분석하고 예측하여, 검사원의 안전을 보호하고 효율적인 검사 업무를 
+                            지원합니다. 실시간 기상 정보, 현장 이미지 분석, 과거 사고 데이터 등을 
+                            종합적으로 분석하여 맞춤형 안전 권고사항을 제공합니다.
+                        </p>
+                    </div>
+                    <div class="overview-image">
+                        <div class="system-diagram">
+                            <div class="diagram-center">
+                                <i data-lucide="brain"></i>
+                                <span>AI 엔진</span>
+                            </div>
+                            <div class="diagram-nodes">
+                                <div class="diagram-node">
+                                    <i data-lucide="cloud"></i>
+                                    <span>기상정보</span>
+                                </div>
+                                <div class="diagram-node">
+                                    <i data-lucide="camera"></i>
+                                    <span>이미지 분석</span>
+                                </div>
+                                <div class="diagram-node">
+                                    <i data-lucide="database"></i>
+                                    <span>과거 데이터</span>
+                                </div>
+                                <div class="diagram-node">
+                                    <i data-lucide="shield"></i>
+                                    <span>안전 분석</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 주요 기능 -->
+        <section class="key-features-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i data-lucide="zap"></i>
+                        주요 기능
+                    </h2>
+                    <p class="section-description">
+                        AI 기술을 활용한 다양한 안전 관리 기능을 제공합니다
+                    </p>
+                </div>
+                
+                <div class="features-detailed-grid">
+                    <div class="feature-detailed-card">
+                        <div class="feature-header">
+                            <div class="feature-icon-large">
+                                <i data-lucide="eye"></i>
+                            </div>
+                            <h3>이미지 기반 위험 분석</h3>
+                        </div>
+                        <div class="feature-body">
+                            <p>현장 사진을 업로드하면 AI가 자동으로 위험요소를 식별하고 분석합니다.</p>
+                            <ul class="feature-benefits">
+                                <li>고압선 근접도 자동 측정</li>
+                                <li>작업 공간 안전성 평가</li>
+                                <li>구조물 안전 상태 분석</li>
+                                <li>개인보호장비 착용 확인</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="feature-detailed-card">
+                        <div class="feature-header">
+                            <div class="feature-icon-large">
+                                <i data-lucide="cloud-rain"></i>
+                            </div>
+                            <h3>실시간 기상 모니터링</h3>
+                        </div>
+                        <div class="feature-body">
+                            <p>검사 지역의 실시간 기상 정보를 수집하여 안전성을 평가합니다.</p>
+                            <ul class="feature-benefits">
+                                <li>풍속, 습도, 가시거리 분석</li>
+                                <li>기상 위험도 자동 계산</li>
+                                <li>작업 적합성 판단</li>
+                                <li>기상 변화 예측 알림</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="feature-detailed-card">
+                        <div class="feature-header">
+                            <div class="feature-icon-large">
+                                <i data-lucide="brain"></i>
+                            </div>
+                            <h3>AI 예측 분석</h3>
+                        </div>
+                        <div class="feature-body">
+                            <p>과거 데이터와 현재 조건을 분석하여 위험을 예측합니다.</p>
+                            <ul class="feature-benefits">
+                                <li>사고 확률 예측 모델</li>
+                                <li>위험도 점수 자동 계산</li>
+                                <li>맞춤형 안전 권고</li>
+                                <li>실시간 위험도 업데이트</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="feature-detailed-card">
+                        <div class="feature-header">
+                            <div class="feature-icon-large">
+                                <i data-lucide="book-open"></i>
+                            </div>
+                            <h3>검사 가이드 시스템</h3>
+                        </div>
+                        <div class="feature-body">
+                            <p>무선국 유형별 맞춤형 검사 절차와 안전 수칙을 제공합니다.</p>
+                            <ul class="feature-benefits">
+                                <li>단계별 검사 가이드</li>
+                                <li>안전 체크리스트</li>
+                                <li>응급상황 대응 매뉴얼</li>
+                                <li>법규 준수 사항 안내</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 기술 스택 -->
+        <section class="tech-stack-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i data-lucide="cpu"></i>
+                        핵심 기술
+                    </h2>
+                    <p class="section-description">
+                        최신 AI 기술과 클라우드 인프라를 활용합니다
+                    </p>
+                </div>
+                
+                <div class="tech-grid">
+                    <div class="tech-category">
+                        <h3>AI/ML 기술</h3>
+                        <div class="tech-items">
+                            <div class="tech-item">
+                                <i data-lucide="eye"></i>
+                                <span>컴퓨터 비전</span>
+                            </div>
+                            <div class="tech-item">
+                                <i data-lucide="brain"></i>
+                                <span>딥러닝</span>
+                            </div>
+                            <div class="tech-item">
+                                <i data-lucide="trending-up"></i>
+                                <span>예측 분석</span>
+                            </div>
+                            <div class="tech-item">
+                                <i data-lucide="target"></i>
+                                <span>패턴 인식</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tech-category">
+                        <h3>데이터 처리</h3>
+                        <div class="tech-items">
+                            <div class="tech-item">
+                                <i data-lucide="database"></i>
+                                <span>빅데이터</span>
+                            </div>
+                            <div class="tech-item">
+                                <i data-lucide="activity"></i>
+                                <span>실시간 분석</span>
+                            </div>
+                            <div class="tech-item">
+                                <i data-lucide="cloud"></i>
+                                <span>클라우드 연동</span>
+                            </div>
+                            <div class="tech-item">
+                                <i data-lucide="shield"></i>
+                                <span>데이터 보안</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tech-category">
+                        <h3>사용자 경험</h3>
+                        <div class="tech-items">
+                            <div class="tech-item">
+                                <i data-lucide="smartphone"></i>
+                                <span>모바일 최적화</span>
+                            </div>
+                            <div class="tech-item">
+                                <i data-lucide="zap"></i>
+                                <span>실시간 응답</span>
+                            </div>
+                            <div class="tech-item">
+                                <i data-lucide="user-check"></i>
+                                <span>직관적 UI</span>
+                            </div>
+                            <div class="tech-item">
+                                <i data-lucide="globe"></i>
+                                <span>웹 접근성</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 개발팀 소개 -->
+        <section class="team-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i data-lucide="users"></i>
+                        개발팀
+                    </h2>
+                    <p class="section-description">
+                        안전한 무선국 검사 환경을 위해 노력하는 전문가들입니다
+                    </p>
+                </div>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <i data-lucide="user"></i>
+                        </div>
+                        <h3>AI 개발팀</h3>
+                        <p class="member-role">인공지능 및 머신러닝</p>
+                        <p class="member-description">
+                            이미지 분석, 예측 모델링, 자연어 처리 등 
+                            AI 핵심 기술을 담당합니다.
+                        </p>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <i data-lucide="shield"></i>
+                        </div>
+                        <h3>안전 전문팀</h3>
+                        <p class="member-role">무선국 검사 및 안전</p>
+                        <p class="member-description">
+                            현장 경험을 바탕으로 실용적인 
+                            안전 관리 방안을 설계합니다.
+                        </p>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <i data-lucide="code"></i>
+                        </div>
+                        <h3>시스템 개발팀</h3>
+                        <p class="member-role">플랫폼 및 인프라</p>
+                        <p class="member-description">
+                            안정적이고 확장 가능한 
+                            시스템 아키텍처를 구축합니다.
+                        </p>
+                    </div>
+
+                    <div class="team-member">
+                        <div class="member-avatar">
+                            <i data-lucide="palette"></i>
+                        </div>
+                        <h3>UX/UI 팀</h3>
+                        <p class="member-role">사용자 경험 설계</p>
+                        <p class="member-description">
+                            직관적이고 효율적인 
+                            사용자 인터페이스를 설계합니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 연락처 정보 -->
+        <section class="contact-section">
+            <div class="container">
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h2>
+                            <i data-lucide="phone"></i>
+                            문의하기
+                        </h2>
+                        <p>시스템 이용 중 문의사항이나 개선 제안이 있으시면 언제든 연락주세요.</p>
+                        
+                        <div class="contact-methods">
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <i data-lucide="phone"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>전화 문의</h4>
+                                    <p>02-2110-6114</p>
+                                    <span>평일 09:00 - 18:00</span>
+                                </div>
+                            </div>
+
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <i data-lucide="mail"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>이메일 문의</h4>
+                                    <p>info@kca.kr</p>
+                                    <span>24시간 접수 가능</span>
+                                </div>
+                            </div>
+
+                            <div class="contact-method">
+                                <div class="contact-icon">
+                                    <i data-lucide="map-pin"></i>
+                                </div>
+                                <div class="contact-details">
+                                    <h4>방문 문의</h4>
+                                    <p>서울특별시 마포구 상암산로 76</p>
+                                    <span>한국방송통신전파진흥원</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <div class="logo-icon">
+                            <i data-lucide="shield"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h3>KCA 안전 AI</h3>
+                            <p>무선국 검사 안전 시스템</p>
+                        </div>
+                    </div>
+                    <p class="footer-description">
+                        AI 기술을 활용하여 무선국 검사 현장의 위험요소를 사전에 분석하고 
+                        안전한 검사 환경을 제공하는 시스템입니다.
+                    </p>
+                </div>
+                <div class="footer-contact">
+                    <h4>연락처</h4>
+                    <div class="contact-item">
+                        <i data-lucide="phone"></i>
+                        <span>02-2110-6114</span>
+                    </div>
+                    <div class="contact-item">
+                        <i data-lucide="mail"></i>
+                        <span>info@kca.kr</span>
+                    </div>
+                    <div class="contact-item">
+                        <i data-lucide="map-pin"></i>
+                        <span>서울특별시 마포구 상암산로 76<br>한국방송통신전파진흥원</span>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>유용한 링크</h4>
+                    <a href="https://www.kca.kr" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <i data-lucide="external-link"></i>
+                        <span>KCA 공식 홈페이지</span>
+                    </a>
+                    <a href="https://www.msit.go.kr" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <i data-lucide="external-link"></i>
+                        <span>과학기술정보통신부</span>
+                    </a>
+                    <a href="https://www.rra.go.kr" target="_blank" rel="noopener noreferrer" class="footer-link">
+                        <i data-lucide="external-link"></i>
+                        <span>전파관리소</span>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2024 한국방송통신전파진흥원. 모든 권리 보유.</p>
+                <p class="disclaimer">본 시스템은 무선국 검사원의 안전을 위해 개발되었습니다.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ko" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>무선국 검사 현장 안전정보 입력</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../static/css/theme.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: "hsl(var(--background))",
+                        foreground: "hsl(var(--foreground))",
+                        card: {
+                            DEFAULT: "hsl(var(--card))",
+                            foreground: "hsl(var(--card-foreground))",
+                        },
+                        popover: {
+                            DEFAULT: "hsl(var(--popover))",
+                            foreground: "hsl(var(--popover-foreground))",
+                        },
+                        primary: {
+                            DEFAULT: "hsl(var(--primary))",
+                            foreground: "hsl(var(--primary-foreground))",
+                        },
+                        secondary: {
+                            DEFAULT: "hsl(var(--secondary))",
+                            foreground: "hsl(var(--secondary-foreground))",
+                        },
+                        muted: {
+                            DEFAULT: "hsl(var(--muted))",
+                            foreground: "hsl(var(--muted-foreground))",
+                        },
+                        accent: {
+                            DEFAULT: "hsl(var(--accent))",
+                            foreground: "hsl(var(--accent-foreground))",
+                        },
+                        destructive: {
+                            DEFAULT: "hsl(var(--destructive))",
+                            foreground: "hsl(var(--destructive-foreground))",
+                        },
+                        border: "hsl(var(--border))",
+                        input: "hsl(var(--input))",
+                        ring: "hsl(var(--ring))",
+                    },
+                    borderRadius: {
+                        lg: "var(--radius)",
+                        md: "calc(var(--radius) - 2px)",
+                        sm: "calc(var(--radius) - 4px)",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                        serif: ["Merriweather", "serif"],
+                        mono: ["JetBrains Mono", "monospace"],
+                    },
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="h-full bg-background text-foreground font-sans antialiased">
+    <div class="min-h-full flex flex-col">
+        <!-- Header -->
+        <header class="bg-primary text-primary-foreground shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center">
+                        <div class="flex items-center space-x-3">
+                            <div class="text-2xl">📡</div>
+                            <h1 class="text-xl font-bold">무선국 검사 시스템</h1>
+                        </div>
+                    </div>
+                    <nav class="hidden md:flex space-x-8">
+                        <a href="#home" class="hover:text-primary-foreground/80 font-medium transition-colors">홈</a>
+                        <a href="#inspection" class="hover:text-primary-foreground/80 font-medium transition-colors">검사</a>
+                        <a href="#safety" class="hover:text-primary-foreground/80 font-medium transition-colors">안전정보</a>
+                        <a href="#reports" class="hover:text-primary-foreground/80 font-medium transition-colors">보고서</a>
+                        <a href="#help" class="hover:text-primary-foreground/80 font-medium transition-colors">도움말</a>
+                    </nav>
+                    <!-- Mobile menu button -->
+                    <button class="md:hidden p-2">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Page Title -->
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-foreground mb-2">무선국 검사 현장 안전정보 입력</h1>
+                <p class="text-lg text-muted-foreground">현장 검사를 위한 안전 정보를 정확히 입력해 주세요</p>
+            </div>
+
+            <!-- Form Container -->
+            <div class="bg-card rounded-lg shadow-lg border border-border p-6">
+                <form class="space-y-8">
+                    <!-- 기본 정보 -->
+                    <div class="space-y-6">
+                        <div class="border-b border-border pb-4">
+                            <h2 class="text-xl font-semibold text-primary">기본 정보</h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label for="inspection-date" class="text-sm font-medium text-foreground">
+                                    검사 일자 <span class="text-destructive">*</span>
+                                </label>
+                                <input
+                                    type="date"
+                                    id="inspection-date"
+                                    name="inspection-date"
+                                    required
+                                    class="w-full px-3 py-2 border border-input bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-colors"
+                                />
+                            </div>
+                            <div class="space-y-2">
+                                <label for="inspection-time" class="text-sm font-medium text-foreground">
+                                    검사 시간 <span class="text-destructive">*</span>
+                                </label>
+                                <input
+                                    type="time"
+                                    id="inspection-time"
+                                    name="inspection-time"
+                                    required
+                                    class="w-full px-3 py-2 border border-input bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-colors"
+                                />
+                            </div>
+                            <div class="space-y-2">
+                                <label for="inspector-name" class="text-sm font-medium text-foreground">
+                                    검사자 성명 <span class="text-destructive">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="inspector-name"
+                                    name="inspector-name"
+                                    required
+                                    class="w-full px-3 py-2 border border-input bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-colors"
+                                />
+                            </div>
+                            <div class="space-y-2">
+                                <label for="inspector-id" class="text-sm font-medium text-foreground">
+                                    검사자 ID <span class="text-destructive">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="inspector-id"
+                                    name="inspector-id"
+                                    required
+                                    class="w-full px-3 py-2 border border-input bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-colors"
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 무선국 정보 -->
+                    <div class="space-y-6">
+                        <div class="border-b border-border pb-4">
+                            <h2 class="text-xl font-semibold text-primary">무선국 정보</h2>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="space-y-2">
+                                <label for="excel-upload" class="text-sm font-medium text-foreground">
+                                    무선국 정보 엑셀 파일 업로드 <span class="text-destructive">*</span>
+                                </label>
+                                <div class="border-2 border-dashed border-border rounded-lg p-6 transition-colors hover:border-primary/50">
+                                    <div class="flex flex-col items-center justify-center space-y-3">
+                                        <svg class="w-12 h-12 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                        </svg>
+                                        <div class="text-center">
+                                            <p class="text-sm font-medium text-foreground">클릭하여 파일을 선택하거나</p>
+                                            <p class="text-xs text-muted-foreground">드래그 앤 드롭으로 파일을 업로드하세요</p>
+                                        </div>
+                                        <input
+                                            type="file"
+                                            id="excel-upload"
+                                            name="excel-upload"
+                                            accept=".xlsx,.xls,.csv"
+                                            required
+                                            class="hidden"
+                                        />
+                                        <button
+                                            type="button"
+                                            onclick="document.getElementById('excel-upload').click()"
+                                            class="px-4 py-2 bg-secondary text-secondary-foreground rounded-md hover:bg-secondary/80 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                                        >
+                                            파일 선택
+                                        </button>
+                                    </div>
+                                    <div id="file-info" class="mt-4 hidden">
+                                        <div class="flex items-center justify-between p-3 bg-accent/10 rounded-md">
+                                            <div class="flex items-center space-x-3">
+                                                <svg class="w-5 h-5 text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                </svg>
+                                                <div>
+                                                    <p id="file-name" class="text-sm font-medium text-foreground"></p>
+                                                    <p id="file-size" class="text-xs text-muted-foreground"></p>
+                                                </div>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                onclick="removeFile()"
+                                                class="text-destructive hover:text-destructive/80 transition-colors"
+                                            >
+                                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="bg-blue-50 border border-blue-200 rounded-md p-4">
+                                <div class="flex">
+                                    <div class="flex-shrink-0">
+                                        <svg class="h-5 w-5 text-blue-400" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                    <div class="ml-3">
+                                        <p class="text-sm text-blue-800">
+                                            <strong>업로드 가능한 파일:</strong> Excel 파일 (.xlsx, .xls) 또는 CSV 파일 (.csv)<br/>
+                                            <strong>최대 파일 크기:</strong> 10MB<br/>
+                                            <strong>필수 컬럼:</strong> 무선국명, 무선국종류, 허가번호, 주파수
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 현장 위치 정보 -->
+                    <div class="space-y-6">
+                        <div class="border-b border-border pb-4">
+                            <h2 class="text-xl font-semibold text-primary">현장 위치 정보</h2>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="space-y-2">
+                                <label for="location-address" class="text-sm font-medium text-foreground">
+                                    주소 <span class="text-destructive">*</span>
+                                </label>
+                                <input
+                                    type="text"
+                                    id="location-address"
+                                    name="location-address"
+                                    required
+                                    class="w-full px-3 py-2 border border-input bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-colors"
+                                />
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label for="latitude" class="text-sm font-medium text-foreground">위도</label>
+                                    <input
+                                        type="text"
+                                        id="latitude"
+                                        name="latitude"
+                                        placeholder="예: 37.5665"
+                                        class="w-full px-3 py-2 border border-input bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-colors"
+                                    />
+                                </div>
+                                <div class="space-y-2">
+                                    <label for="longitude" class="text-sm font-medium text-foreground">경도</label>
+                                    <input
+                                        type="text"
+                                        id="longitude"
+                                        name="longitude"
+                                        placeholder="예: 126.9780"
+                                        class="w-full px-3 py-2 border border-input bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-colors"
+                                    />
+                                </div>
+                                <div class="space-y-2">
+                                    <label for="altitude" class="text-sm font-medium text-foreground">해발고도 (m)</label>
+                                    <input
+                                        type="text"
+                                        id="altitude"
+                                        name="altitude"
+                                        class="w-full px-3 py-2 border border-input bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-colors"
+                                    />
+                                </div>
+                                <div class="space-y-2">
+                                    <label for="antenna-height" class="text-sm font-medium text-foreground">안테나 높이 (m)</label>
+                                    <input
+                                        type="text"
+                                        id="antenna-height"
+                                        name="antenna-height"
+                                        class="w-full px-3 py-2 border border-input bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-colors"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 현장 안전 정보 -->
+                    <div class="space-y-6">
+                        <div class="border-b border-border pb-4">
+                            <h2 class="text-xl font-semibold text-primary">현장 안전 정보</h2>
+                        </div>
+                        
+                        <!-- Tab Navigation -->
+                        <div class="border-b border-border">
+                            <nav class="flex space-x-8" aria-label="Tabs">
+                                <button
+                                    type="button"
+                                    onclick="switchTab('basic')"
+                                    id="basic-tab"
+                                    class="border-b-2 border-primary text-primary py-2 px-1 text-sm font-medium transition-colors focus:outline-none"
+                                    aria-current="page"
+                                >
+                                    기본 정보
+                                </button>
+                                <button
+                                    type="button"
+                                    onclick="switchTab('temporary')"
+                                    id="temporary-tab"
+                                    class="border-b-2 border-transparent text-muted-foreground hover:text-foreground hover:border-border py-2 px-1 text-sm font-medium transition-colors focus:outline-none"
+                                >
+                                    임시
+                                </button>
+                            </nav>
+                        </div>
+
+                        <!-- Tab Contents -->
+                        <div class="mt-6">
+                            <!-- Basic Tab Content -->
+                            <div id="basic-content" class="space-y-6">
+                                <div class="text-center py-12">
+                                    <div class="mx-auto w-24 h-24 bg-muted rounded-full flex items-center justify-center mb-4">
+                                        <svg class="w-12 h-12 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                                        </svg>
+                                    </div>
+                                    <h3 class="text-lg font-medium text-foreground mb-2">기본 안전 정보</h3>
+                                    <p class="text-sm text-muted-foreground">기본 안전 정보를 입력하세요.</p>
+                                </div>
+                            </div>
+
+                            <!-- Temporary Tab Content -->
+                            <div id="temporary-content" class="space-y-6 hidden">
+                                <div class="space-y-3">
+                                    <label class="text-sm font-medium text-foreground">
+                                        안전장비 착용 현황 <span class="text-destructive">*</span>
+                                    </label>
+                                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                                        <div class="flex items-center space-x-2">
+                                            <input
+                                                type="checkbox"
+                                                id="helmet"
+                                                name="safety-equipment"
+                                                value="helmet"
+                                                class="w-4 h-4 text-primary bg-background border-border rounded focus:ring-ring focus:ring-2"
+                                            />
+                                            <label for="helmet" class="text-sm font-medium text-foreground">안전모</label>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <input
+                                                type="checkbox"
+                                                id="safety-vest"
+                                                name="safety-equipment"
+                                                value="safety-vest"
+                                                class="w-4 h-4 text-primary bg-background border-border rounded focus:ring-ring focus:ring-2"
+                                            />
+                                            <label for="safety-vest" class="text-sm font-medium text-foreground">안전조끼</label>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <input
+                                                type="checkbox"
+                                                id="safety-shoes"
+                                                name="safety-equipment"
+                                                value="safety-shoes"
+                                                class="w-4 h-4 text-primary bg-background border-border rounded focus:ring-ring focus:ring-2"
+                                            />
+                                            <label for="safety-shoes" class="text-sm font-medium text-foreground">안전화</label>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <input
+                                                type="checkbox"
+                                                id="gloves"
+                                                name="safety-equipment"
+                                                value="gloves"
+                                                class="w-4 h-4 text-primary bg-background border-border rounded focus:ring-ring focus:ring-2"
+                                            />
+                                            <label for="gloves" class="text-sm font-medium text-foreground">안전장갑</label>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <input
+                                                type="checkbox"
+                                                id="protective-clothing"
+                                                name="safety-equipment"
+                                                value="protective-clothing"
+                                                class="w-4 h-4 text-primary bg-background border-border rounded focus:ring-ring focus:ring-2"
+                                            />
+                                            <label for="protective-clothing" class="text-sm font-medium text-foreground">보호복</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div class="space-y-2">
+                                        <label for="weather-condition" class="text-sm font-medium text-foreground">날씨 상태</label>
+                                        <select
+                                            id="weather-condition"
+                                            name="weather-condition"
+                                            class="w-full px-3 py-2 border border-input bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-colors"
+                                        >
+                                            <option value="">선택하세요</option>
+                                            <option value="sunny">맑음</option>
+                                            <option value="cloudy">흐림</option>
+                                            <option value="rainy">비</option>
+                                            <option value="snowy">눈</option>
+                                            <option value="windy">바람</option>
+                                            <option value="foggy">안개</option>
+                                        </select>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label for="temperature" class="text-sm font-medium text-foreground">온도 (°C)</label>
+                                        <input
+                                            type="text"
+                                            id="temperature"
+                                            name="temperature"
+                                            class="w-full px-3 py-2 border border-input bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-colors"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <label class="text-sm font-medium text-foreground">현장 위험요소</label>
+                                    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                                        <div class="flex items-center space-x-2">
+                                            <input
+                                                type="checkbox"
+                                                id="high-voltage"
+                                                name="hazards"
+                                                value="high-voltage"
+                                                class="w-4 h-4 text-primary bg-background border-border rounded focus:ring-ring focus:ring-2"
+                                            />
+                                            <label for="high-voltage" class="text-sm font-medium text-foreground">고압전기</label>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <input
+                                                type="checkbox"
+                                                id="height-work"
+                                                name="hazards"
+                                                value="height-work"
+                                                class="w-4 h-4 text-primary bg-background border-border rounded focus:ring-ring focus:ring-2"
+                                            />
+                                            <label for="height-work" class="text-sm font-medium text-foreground">고소작업</label>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <input
+                                                type="checkbox"
+                                                id="radiation"
+                                                name="hazards"
+                                                value="radiation"
+                                                class="w-4 h-4 text-primary bg-background border-border rounded focus:ring-ring focus:ring-2"
+                                            />
+                                            <label for="radiation" class="text-sm font-medium text-foreground">전자파</label>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <input
+                                                type="checkbox"
+                                                id="chemical"
+                                                name="hazards"
+                                                value="chemical"
+                                                class="w-4 h-4 text-primary bg-background border-border rounded focus:ring-ring focus:ring-2"
+                                            />
+                                            <label for="chemical" class="text-sm font-medium text-foreground">화학물질</label>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <input
+                                                type="checkbox"
+                                                id="confined-space"
+                                                name="hazards"
+                                                value="confined-space"
+                                                class="w-4 h-4 text-primary bg-background border-border rounded focus:ring-ring focus:ring-2"
+                                            />
+                                            <label for="confined-space" class="text-sm font-medium text-foreground">밀폐공간</label>
+                                        </div>
+                                        <div class="flex items-center space-x-2">
+                                            <input
+                                                type="checkbox"
+                                                id="traffic"
+                                                name="hazards"
+                                                value="traffic"
+                                                class="w-4 h-4 text-primary bg-background border-border rounded focus:ring-ring focus:ring-2"
+                                            />
+                                            <label for="traffic" class="text-sm font-medium text-foreground">교통위험</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 비상 연락처 -->
+                    <div class="space-y-6">
+                        <div class="border-b border-border pb-4">
+                            <h2 class="text-xl font-semibold text-primary">비상 연락처</h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label for="emergency-contact-name" class="text-sm font-medium text-foreground">비상연락처 담당자</label>
+                                <input
+                                    type="text"
+                                    id="emergency-contact-name"
+                                    name="emergency-contact-name"
+                                    class="w-full px-3 py-2 border border-input bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-colors"
+                                />
+                            </div>
+                            <div class="space-y-2">
+                                <label for="emergency-contact-phone" class="text-sm font-medium text-foreground">비상연락처 전화번호</label>
+                                <input
+                                    type="tel"
+                                    id="emergency-contact-phone"
+                                    name="emergency-contact-phone"
+                                    class="w-full px-3 py-2 border border-input bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-colors"
+                                />
+                            </div>
+                            <div class="space-y-2">
+                                <label for="site-manager-name" class="text-sm font-medium text-foreground">현장 관리자</label>
+                                <input
+                                    type="text"
+                                    id="site-manager-name"
+                                    name="site-manager-name"
+                                    class="w-full px-3 py-2 border border-input bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-colors"
+                                />
+                            </div>
+                            <div class="space-y-2">
+                                <label for="site-manager-phone" class="text-sm font-medium text-foreground">현장 관리자 연락처</label>
+                                <input
+                                    type="tel"
+                                    id="site-manager-phone"
+                                    name="site-manager-phone"
+                                    class="w-full px-3 py-2 border border-input bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-colors"
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 특이사항 및 비고 -->
+                    <div class="space-y-6">
+                        <div class="border-b border-border pb-4">
+                            <h2 class="text-xl font-semibold text-primary">특이사항 및 비고</h2>
+                        </div>
+                        <div class="space-y-6">
+                            <div class="space-y-2">
+                                <label for="special-notes" class="text-sm font-medium text-foreground">특이사항</label>
+                                <textarea
+                                    id="special-notes"
+                                    name="special-notes"
+                                    rows="4"
+                                    placeholder="현장의 특이사항이나 주의사항을 입력하세요"
+                                    class="w-full px-3 py-2 border border-input bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-colors resize-y"
+                                ></textarea>
+                            </div>
+                            <div class="space-y-2">
+                                <label for="safety-measures" class="text-sm font-medium text-foreground">추가 안전조치</label>
+                                <textarea
+                                    id="safety-measures"
+                                    name="safety-measures"
+                                    rows="4"
+                                    placeholder="필요한 추가 안전조치사항을 입력하세요"
+                                    class="w-full px-3 py-2 border border-input bg-background text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-ring focus:border-primary transition-colors resize-y"
+                                ></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Buttons -->
+                    <div class="border-t border-border pt-6">
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <button
+                                type="button"
+                                class="px-6 py-2 border border-border bg-secondary text-secondary-foreground rounded-md hover:bg-secondary/80 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                            >
+                                초기화
+                            </button>
+                            <button
+                                type="submit"
+                                class="px-6 py-2 bg-primary text-primary-foreground rounded-md hover:bg-primary/90 font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
+                            >
+                                안전정보 저장
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-muted text-muted-foreground border-t border-border mt-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="flex flex-col md:flex-row justify-center items-center space-y-4 md:space-y-0 md:space-x-8">
+                    <a href="#privacy" class="hover:text-primary transition-colors">개인정보처리방침</a>
+                    <a href="#terms" class="hover:text-primary transition-colors">이용약관</a>
+                    <a href="#contact" class="hover:text-primary transition-colors">문의하기</a>
+                    <a href="#help" class="hover:text-primary transition-colors">도움말</a>
+                </div>
+                <div class="text-center mt-4 text-sm">
+                    <p>&copy; 2024 무선국 검사 시스템. 모든 권리 보유.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Excel file upload functionality
+        const fileInput = document.getElementById('excel-upload');
+        const fileInfo = document.getElementById('file-info');
+        const fileName = document.getElementById('file-name');
+        const fileSize = document.getElementById('file-size');
+        const dropZone = fileInput.closest('.border-dashed');
+
+        // File input change handler
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                displayFileInfo(file);
+            }
+        });
+
+        // Drag and drop functionality
+        dropZone.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropZone.classList.add('border-primary', 'bg-primary/5');
+        });
+
+        dropZone.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropZone.classList.remove('border-primary', 'bg-primary/5');
+        });
+
+        dropZone.addEventListener('drop', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropZone.classList.remove('border-primary', 'bg-primary/5');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                const file = files[0];
+                // Check if file type is allowed
+                const allowedTypes = ['.xlsx', '.xls', '.csv'];
+                const fileExtension = '.' + file.name.split('.').pop().toLowerCase();
+                
+                if (allowedTypes.includes(fileExtension)) {
+                    fileInput.files = files;
+                    displayFileInfo(file);
+                } else {
+                    alert('지원되지 않는 파일 형식입니다. Excel 파일(.xlsx, .xls) 또는 CSV 파일(.csv)만 업로드 가능합니다.');
+                }
+            }
+        });
+
+        function displayFileInfo(file) {
+            const maxSize = 10 * 1024 * 1024; // 10MB
+            
+            if (file.size > maxSize) {
+                alert('파일 크기가 너무 큽니다. 10MB 이하의 파일을 선택해주세요.');
+                fileInput.value = '';
+                return;
+            }
+            
+            fileName.textContent = file.name;
+            fileSize.textContent = formatFileSize(file.size);
+            fileInfo.classList.remove('hidden');
+        }
+
+        function removeFile() {
+            fileInput.value = '';
+            fileInfo.classList.add('hidden');
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        // Tab switching functionality
+        function switchTab(tabName) {
+            // Get all tabs and contents
+            const basicTab = document.getElementById('basic-tab');
+            const temporaryTab = document.getElementById('temporary-tab');
+            const basicContent = document.getElementById('basic-content');
+            const temporaryContent = document.getElementById('temporary-content');
+
+            // Remove active styles from all tabs
+            basicTab.classList.remove('border-primary', 'text-primary');
+            basicTab.classList.add('border-transparent', 'text-muted-foreground', 'hover:text-foreground', 'hover:border-border');
+            basicTab.removeAttribute('aria-current');
+
+            temporaryTab.classList.remove('border-primary', 'text-primary');
+            temporaryTab.classList.add('border-transparent', 'text-muted-foreground', 'hover:text-foreground', 'hover:border-border');
+            temporaryTab.removeAttribute('aria-current');
+
+            // Hide all content
+            basicContent.classList.add('hidden');
+            temporaryContent.classList.add('hidden');
+
+            // Show selected tab and content
+            if (tabName === 'basic') {
+                basicTab.classList.remove('border-transparent', 'text-muted-foreground', 'hover:text-foreground', 'hover:border-border');
+                basicTab.classList.add('border-primary', 'text-primary');
+                basicTab.setAttribute('aria-current', 'page');
+                basicContent.classList.remove('hidden');
+            } else if (tabName === 'temporary') {
+                temporaryTab.classList.remove('border-transparent', 'text-muted-foreground', 'hover:text-foreground', 'hover:border-border');
+                temporaryTab.classList.add('border-primary', 'text-primary');
+                temporaryTab.setAttribute('aria-current', 'page');
+                temporaryContent.classList.remove('hidden');
+            }
+        }
+
+        // Form reset functionality
+        document.querySelector('button[type="button"]').addEventListener('click', function() {
+            if (confirm('모든 입력 내용을 초기화하시겠습니까?')) {
+                document.querySelector('form').reset();
+                removeFile();
+            }
+        });
+
+        // Form submission handler
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate required fields
+            const requiredFields = document.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (field.type === 'file') {
+                    if (!field.files.length) {
+                        alert('무선국 정보 엑셀 파일을 업로드해주세요.');
+                        isValid = false;
+                    }
+                } else if (!field.value.trim()) {
+                    field.classList.add('border-destructive');
+                    field.classList.remove('border-input');
+                    isValid = false;
+                } else {
+                    field.classList.remove('border-destructive');
+                    field.classList.add('border-input');
+                }
+            });
+            
+            // Validate safety equipment
+            const safetyEquipment = document.querySelectorAll('input[name="safety-equipment"]:checked');
+            if (safetyEquipment.length === 0) {
+                alert('안전장비 착용 현황을 최소 1개 이상 선택해주세요.');
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                alert('필수 항목을 모두 입력해주세요.');
+                return;
+            }
+            
+            // Success message
+            alert('안전정보가 성공적으로 저장되었습니다.');
+        });
+
+        // Auto-fill current date and time
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            const dateField = document.getElementById('inspection-date');
+            const timeField = document.getElementById('inspection-time');
+            
+            if (dateField && !dateField.value) {
+                dateField.value = now.toISOString().split('T')[0];
+            }
+            
+            if (timeField && !timeField.value) {
+                timeField.value = now.toTimeString().slice(0, 5);
+            }
+        });
+    </script>
+</body>
+</html>
