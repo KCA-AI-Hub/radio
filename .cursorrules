@@ -1,0 +1,161 @@
+# Radio Inspection System - Cursor Rules
+
+## Project Overview
+This is a Flask-based radio inspection system with a simple, clean architecture.
+- **Backend**: Python Flask with minimal complexity
+- **Frontend**: Tailwind CSS + shadcn/ui components
+- **Package Manager**: UV (Python package and environment manager)
+- **Database**: SQLite for simplicity
+- **Deployment**: Simple single-server deployment
+
+## Python Development Guidelines
+
+### Package Management
+- **Always use `uv` instead of pip or pipenv**
+- Install dependencies: `uv add package-name`
+- Install dev dependencies: `uv add --dev package-name`
+- Run scripts: `uv run python app.py`
+- Create virtual environment: `uv venv`
+- Sync dependencies: `uv sync`
+
+### Flask Architecture
+- Keep Flask app structure simple and flat
+- Use blueprint organization only if absolutely necessary
+- Prefer function-based views over class-based views
+- Use Flask-WTF for forms, Flask-SQLAlchemy for database
+- Store configuration in environment variables
+
+### File Structure Guidelines
+```
+/
+├── app.py                 # Main Flask application
+├── models.py             # Database models (SQLAlchemy)
+├── forms.py              # WTF forms
+├── routes/               # Route blueprints (if needed)
+├── templates/            # Jinja2 templates
+├── static/               # Static assets
+│   ├── css/             # Tailwind CSS + custom styles
+│   ├── js/              # JavaScript files
+│   └── images/          # Images and assets
+├── uploads/              # File upload directory
+├── pyproject.toml        # UV project configuration
+├── uv.lock              # UV lock file
+└── .env                 # Environment variables
+```
+
+## Frontend Development Guidelines
+
+### Tailwind CSS + shadcn/ui
+- Use Tailwind utility classes for styling
+- Implement shadcn/ui component patterns
+- Use CSS custom properties from theme.css for colors
+- Maintain responsive design with mobile-first approach
+- Use semantic HTML elements
+
+### JavaScript Guidelines
+- Prefer vanilla JavaScript over frameworks for simplicity
+- Use modern ES6+ syntax
+- Keep JavaScript modular and organized
+- Use fetch API for AJAX requests
+- Implement proper error handling
+
+### UI/UX Standards
+- Follow shadcn/ui design system patterns
+- Use consistent spacing (space-y, gap classes)
+- Implement proper form validation
+- Ensure accessibility compliance (ARIA attributes)
+- Support light/dark theme switching
+
+## Development Workflow
+
+### Environment Setup
+```bash
+# Clone and setup
+cd radio-inspection-system
+uv venv
+uv sync
+```
+
+### Running the Application
+```bash
+# Development
+uv run python app.py
+
+# Production
+uv run gunicorn app:app
+```
+
+### Database Operations
+```bash
+# Initialize database
+uv run python -c "from app import db; db.create_all()"
+
+# Run migrations (if using Flask-Migrate)
+uv run flask db upgrade
+```
+
+## Code Quality Standards
+
+### Python Code Style
+- Follow PEP 8 conventions
+- Use type hints where appropriate
+- Write docstrings for functions and classes
+- Keep functions small and focused
+- Use meaningful variable and function names
+
+### Error Handling
+- Implement proper exception handling
+- Use Flask's error handlers for HTTP errors
+- Log errors appropriately
+- Provide user-friendly error messages
+
+### Security Considerations
+- Validate all user input
+- Use CSRF protection (Flask-WTF)
+- Sanitize file uploads
+- Use secure session configuration
+- Implement proper authentication/authorization
+
+## File and Directory Conventions
+
+### Naming Conventions
+- Python files: snake_case.py
+- Templates: kebab-case.html
+- Static files: kebab-case.css, kebab-case.js
+- Database tables: snake_case
+- API endpoints: /api/kebab-case
+
+### Import Organization
+1. Standard library imports
+2. Third-party library imports
+3. Local application imports
+4. Separate each group with blank lines
+
+### Configuration Management
+- Use .env files for local development
+- Never commit secrets to version control
+- Use different configurations for dev/test/prod
+- Validate required environment variables on startup
+
+## Testing Guidelines
+- Write unit tests for business logic
+- Test Flask routes with test client
+- Use pytest as testing framework
+- Maintain test coverage above 80%
+- Test file uploads and form submissions
+
+## Deployment Considerations
+- Use uv for production dependency management
+- Configure proper logging
+- Use environment variables for configuration
+- Implement health check endpoints
+- Use proper WSGI server (Gunicorn)
+
+## Performance Guidelines
+- Optimize database queries
+- Implement proper caching where needed
+- Compress static assets
+- Use CDN for static files in production
+- Monitor application performance
+
+Remember: Keep it simple, maintainable, and focused on the core functionality of radio inspection management.
