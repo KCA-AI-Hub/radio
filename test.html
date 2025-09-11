@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>테스트 페이지</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background-color: #f0f0f0;
+        }
+        .test-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #3B82F6;
+        }
+        .status {
+            padding: 10px;
+            margin: 20px 0;
+            border-radius: 5px;
+            background: #10B981;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-box">
+        <h1>🚀 KCA 무선국 검사 안전 AI 시스템</h1>
+        <div class="status">✅ 서버 연결 성공!</div>
+        <p>현재 시간: <span id="time"></span></p>
+        <p>서버 포트: 3000</p>
+        <p>이 페이지가 보인다면 웹 서버는 정상 작동 중입니다.</p>
+        <hr>
+        <p><strong>다음 단계:</strong></p>
+        <p>메인 애플리케이션을 확인하려면 <a href="/">여기</a>를 클릭하세요.</p>
+    </div>
+
+    <script>
+        document.getElementById('time').textContent = new Date().toLocaleString('ko-KR');
+    </script>
+</body>
+</html>
+
